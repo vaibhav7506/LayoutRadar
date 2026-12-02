@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vite/
+coverage/
+release-preview/
+release/
+*.zip
+*.log
+.DS_Store
