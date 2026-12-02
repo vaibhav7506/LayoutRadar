@@ -1,0 +1,31 @@
+{
+  "name": "layoutradar",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.9.0",
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm --filter @layoutradar/extension dev",
+    "dev:lab": "pnpm --filter @layoutradar/responsive-lab dev",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run",
+    "typecheck": "pnpm -r typecheck",
+    "verify:extension": "node scripts/verify-extension.mjs",
+    "release:assets": "node scripts/generate-release-assets.mjs",
+    "release:preview": "node scripts/create-sidepanel-preview.mjs",
+    "release:package": "node scripts/package-release.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.34.0",
+    "eslint": "^9.34.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.3.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.41.0",
+    "vitest": "^3.2.4"
+  }
+}
