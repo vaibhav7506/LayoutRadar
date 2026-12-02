@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LayoutRadar Core Detector Fixtures</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.4 system-ui,
+          sans-serif;
+        background: #f1f0eb;
+        color: #20211f;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 24px;
+      }
+      nav a {
+        color: #9a3f25;
+      }
+      .fixture {
+        display: none;
+        width: min(100%, 620px);
+        padding: 16px;
+        overflow: visible;
+        border: 1px solid #999;
+        background: white;
+      }
+      body[data-fixture='overflow'] .overflow,
+      body[data-fixture='escape'] .escape,
+      body[data-fixture='fixed'] .fixed,
+      body[data-fixture='flex'] .flex,
+      body[data-fixture='grid'] .grid,
+      body[data-fixture='clip'] .clip,
+      body[data-fixture='wrap'] .wrap,
+      body[data-fixture='ellipsis'] .ellipsis {
+        display: block;
+      }
+      .parent {
+        width: 100%;
+      }
+      .escape .parent {
+        overflow: hidden;
+      }
+      .flex .parent {
+        display: flex;
+      }
+      .grid .target {
+        display: grid;
+      }
+      .target {
+        background: #ead9d1;
+      }
+      .ellipsis .target {
+        width: 90px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .clip .target,
+      .wrap .target {
+        width: 220px;
+        white-space: nowrap;
+      }
+      @media (min-width: 639px) and (max-width: 700px) {
+        .overflow .target,
+        .escape .target,
+        .fixed .target {
+          width: 700px;
+          min-width: 700px;
+        }
+        .flex .target {
+          min-width: 700px;
+          flex-shrink: 0;
+        }
+        .grid .target {
+          grid-template-columns: repeat(3, 240px);
+          column-gap: 20px;
+        }
+        .clip .target {
+          width: 90px;
+          height: 32px;
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: clip;
+        }
+        .wrap .target {
+          width: 90px;
+          white-space: normal;
+        }
+      }
+    </style>
+  </head>
+  <body data-fixture="overflow">
+    <nav aria-label="Fixture selector">
+      <a href="?fixture=overflow">Overflow</a><a href="?fixture=escape">Escape</a
+      ><a href="?fixture=fixed">Fixed width</a><a href="?fixture=flex">Flex</a
+      ><a href="?fixture=grid">Grid</a><a href="?fixture=clip">Clipping</a
+      ><a href="?fixture=wrap">Wrapping</a><a href="?fixture=ellipsis">Intentional ellipsis</a>
+    </nav>
+    <section
+      class="fixture overflow"
+      data-expected-failure="horizontal-document-overflow"
+      data-first-failing-width="639"
+      data-expected-root-cause="authored-constraint"
+    >
+      <h1>Horizontal overflow</h1>
+      <div class="target">Rigid child</div>
+    </section>
+    <section
+      class="fixture escape"
+      data-expected-failure="element-escape"
+      data-first-failing-width="639"
+      data-expected-root-cause="parent-constraint"
+    >
+      <h1>Parent escape</h1>
+      <div class="parent"><div class="target">Clipped child</div></div>
+    </section>
+    <section
+      class="fixture fixed"
+      data-expected-failure="fixed-width-constraint"
+      data-first-failing-width="639"
+      data-expected-root-cause="authored-constraint"
+    >
+      <h1>Fixed width</h1>
+      <div class="parent"><div class="target">700 pixel child</div></div>
+    </section>
+    <section
+      class="fixture flex"
+      data-expected-failure="flex-shrink-failure"
+      data-first-failing-width="639"
+      data-expected-root-cause="flex-minimum"
+    >
+      <h1>Flex shrink</h1>
+      <div class="parent"><div class="target">Non-shrinking flex child</div></div>
+    </section>
+    <section
+      class="fixture grid"
+      data-expected-failure="grid-track-overflow"
+      data-first-failing-width="639"
+      data-expected-root-cause="grid-tracks"
+    >
+      <h1>Grid tracks</h1>
+      <div class="target"><span>One</span><span>Two</span><span>Three</span></div>
+    </section>
+    <section
+      class="fixture clip"
+      data-expected-failure="text-clipping"
+      data-first-failing-width="639"
+      data-expected-root-cause="overflow-policy"
+    >
+      <h1>Text clip</h1>
+      <button class="target">Create new project</button>
+    </section>
+    <section
+      class="fixture wrap"
+      data-expected-failure="compact-control-wrap"
+      data-first-failing-width="639"
+      data-expected-root-cause="text-formatting"
+    >
+      <h1>Control wrap</h1>
+      <button class="target">Create project</button>
+    </section>
+    <section class="fixture ellipsis" data-expected-exclusion="intentional-ellipsis">
+      <h1>Intentional ellipsis</h1>
+      <div class="target">Intentionally truncated navigation label</div>
+    </section>
+    <script>
+      const fixture = new URLSearchParams(location.search).get('fixture');
+      document.body.dataset.fixture = fixture || 'overflow';
+    </script>
+  </body>
+</html>

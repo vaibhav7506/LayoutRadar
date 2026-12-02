@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LayoutRadar Static Snapshot Fixture</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.4 system-ui,
+          sans-serif;
+        background: #f4f2ec;
+        color: #20221f;
+      }
+      header,
+      main {
+        width: min(100% - 32px, 960px);
+        margin-inline: auto;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 72px;
+        border-bottom: 1px solid #c7c9c2;
+      }
+      nav {
+        display: flex;
+        gap: 16px;
+      }
+      main {
+        padding-block: 40px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+        gap: 16px;
+      }
+      article {
+        padding: 20px;
+        border: 1px solid #c7c9c2;
+        background: white;
+      }
+      button {
+        min-height: 40px;
+        padding: 8px 14px;
+        border: 0;
+        background: #b94f2e;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <header data-testid="fixture-header">
+      <strong>Northstar UI</strong>
+      <nav aria-label="Fixture navigation">
+        <a href="#cards">Cards</a><a href="#action">Action</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Deterministic snapshot fixture</h1>
+      <p>Stable geometry and semantic controls for release collection checks.</p>
+      <section id="cards" class="cards">
+        <article>
+          <h2>Starter</h2>
+          <p>A compact static card.</p>
+        </article>
+        <article>
+          <h2>Team</h2>
+          <p>A second card with identical structure.</p>
+        </article>
+      </section>
+      <button id="action" type="button" aria-label="Create project">Create project</button>
+    </main>
+  </body>
+</html>
