@@ -1,0 +1,73 @@
+import type { ComputedStyleEvidence, RelevantStyleProperty } from '@layoutradar/shared-types';
+
+export const RELEVANT_STYLE_PROPERTIES: readonly RelevantStyleProperty[] = [
+  'display',
+  'visibility',
+  'opacity',
+  'content-visibility',
+  'width',
+  'min-width',
+  'max-width',
+  'height',
+  'min-height',
+  'max-height',
+  'box-sizing',
+  'inline-size',
+  'min-inline-size',
+  'max-inline-size',
+  'margin-top',
+  'margin-right',
+  'margin-bottom',
+  'margin-left',
+  'padding-top',
+  'padding-right',
+  'padding-bottom',
+  'padding-left',
+  'border-top-width',
+  'border-right-width',
+  'border-bottom-width',
+  'border-left-width',
+  'gap',
+  'row-gap',
+  'column-gap',
+  'flex',
+  'flex-grow',
+  'flex-shrink',
+  'flex-basis',
+  'flex-wrap',
+  'align-items',
+  'justify-content',
+  'grid-template-columns',
+  'grid-template-rows',
+  'grid-auto-columns',
+  'grid-auto-rows',
+  'grid-column',
+  'grid-row',
+  'position',
+  'inset',
+  'top',
+  'right',
+  'bottom',
+  'left',
+  'z-index',
+  'transform',
+  'overflow',
+  'overflow-x',
+  'overflow-y',
+  'white-space',
+  'overflow-wrap',
+  'word-break',
+  'text-overflow',
+  'line-height',
+  'writing-mode',
+  'contain',
+];
+
+export function extractRelevantStyles(style: CSSStyleDeclaration): ComputedStyleEvidence {
+  const evidence: ComputedStyleEvidence = {};
+  for (const property of RELEVANT_STYLE_PROPERTIES) {
+    const value = style.getPropertyValue(property);
+    if (value !== '') evidence[property] = value.slice(0, 500);
+  }
+  return evidence;
+}
